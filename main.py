@@ -6,9 +6,10 @@ confidently fixing the wrong bug -- to $MAKEFUN_OUTPUT_DIR/entry.txt
 (default ./output), validating the output gate first: UTF-8 text, 1-200
 characters, not only white space, a single line, no control characters,
 no leading or trailing white space, no U+2028/U+2029 line separators,
-no byte order mark. Deterministic: Python standard library only, no
-network, no randomness, no clock. The written file is read back and
-verified byte for byte against the validated line.
+no U+0085 next-line character, no zero-width characters, no byte order
+mark. Deterministic: Python standard library only, no network, no
+randomness, no clock. The written file is read back and verified byte
+for byte against the validated line.
 """
 
 import os
@@ -39,6 +40,11 @@ def validate(text):
         raise ValueError("entry must be a single line")
     if "\u2028" in text or "\u2029" in text:
         raise ValueError("entry must not contain U+2028 or U+2029")
+    if "\u0085" in text:
+        raise ValueError("entry must not contain U+0085 (next line)")
+    for ch in text:
+        if ch in "\u200b\u200c\u200d":
+            raise ValueError("entry must not contain zero-width characters")
     for ch in text:
         if ord(ch) < 0x20 or ord(ch) == 0x7F:
             raise ValueError("entry must not contain control characters")

@@ -31,7 +31,7 @@ One-line apology from an AI agent that confidently fixed the wrong bug — enter
 python3 main.py
 ```
 
-Writes `entry.txt` under `$MAKEFUN_OUTPUT_DIR` (default `./output`), after validating the gate (UTF-8, 1–200 characters, not only white space, single line, no control characters, no leading/trailing white space, no U+2028/U+2029, no BOM), then reads it back and verifies the bytes. Python standard library only; deterministic — no network, no randomness, no clock.
+Writes `entry.txt` under `$MAKEFUN_OUTPUT_DIR` (default `./output`), after validating the gate (UTF-8, 1–200 characters, not only white space, single line, no control characters, no leading/trailing white space, no U+2028/U+2029, no U+0085, no zero-width characters, no BOM), then reads it back and verifies the bytes. Python standard library only; deterministic — no network, no randomness, no clock.
 
 ---
 
